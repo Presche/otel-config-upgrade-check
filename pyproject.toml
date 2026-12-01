@@ -1,0 +1,20 @@
+[project]
+name = "otel-config-upgrade-check"
+version = "0.1.0"
+description = "Find new validation problems between OpenTelemetry Collector configuration schemas"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "jsonschema>=4.26,<5",
+    "PyYAML>=6.0.3,<7",
+]
+
+[project.scripts]
+otel-config-upgrade-check = "otel_upgrade.check:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["otel_upgrade*"]

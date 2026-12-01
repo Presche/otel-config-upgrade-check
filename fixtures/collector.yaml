@@ -1,0 +1,8 @@
+receivers:
+  example_removed/deployment-alias: {}
+  otlp/private-collector-id:
+    protocols:
+      grpc:
+        endpoint: true
+        legacy_token: EXAMPLE_VALUE_NEVER_PRINTED
+service: {}

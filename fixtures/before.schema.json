@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "receivers": {
+      "type": "object",
+      "patternProperties": {
+        "^otlp(/.+)?$": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/otlp-receiver"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "^example_removed(/.+)?$": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "service": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "otlp-receiver": {
+      "type": "object",
+      "properties": {
+        "protocols": {
+          "type": "object",
+          "properties": {
+            "grpc": {
+              "type": "object",
+              "properties": {
+                "endpoint": {
+                  "type": "string"
+                },
+                "legacy_token": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  }
+}
